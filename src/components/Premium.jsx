@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 
 const Premium = () => {
 
+    const [isUserPremium , setIsuserPremium] = useState(false)
   const plans = [
     {
       name: "bronze",
@@ -45,7 +46,14 @@ const Premium = () => {
     }
   ];
 
+const verifyPremiumuser = async()=>{
+    const res= await axios.get(VITE_BASE_URL+"/premium/verify" ,{withCredentials:true} )
 
+
+    if(res.data.isPremium==true){
+        setIsuserPremium(true)
+    }
+}
 
 
 const handleBuy = async (type) => {
@@ -71,6 +79,7 @@ const handleBuy = async (type) => {
         contact: "9999999999",
       },
       theme: { color: "#F37254" },
+      handler:verifyPremiumuser,
     };
 
     const rzp = new window.Razorpay(options);
@@ -82,8 +91,8 @@ const handleBuy = async (type) => {
 
 
 
-  return (
-    <div className='w-full min-h-screen flex flex-wrap justify-center items-center gap-6 p-5'>
+  return isUserPremium? "you are already premium user": (
+  <div className='w-full min-h-screen flex flex-wrap justify-center items-center gap-6 p-5'>
 
       {plans.map((plan) => (
         <div key={plan.name} className="card w-80 bg-base-100 shadow-sm border">
@@ -118,9 +127,9 @@ const handleBuy = async (type) => {
 
           </div>
         </div>
-      ))}
+      )) }
 
-    </div>
+    </div> 
   )
 }
 
