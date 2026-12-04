@@ -13,7 +13,7 @@ const Feed = () => {
     if (feed?.length > 0) return;
 
     try {
-      const res = await axios.get("http://localhost:3000/feed", {
+      const res = await axios.get(import.meta.env.VITE_BASE_URL+"/feed", {
         withCredentials: true,
       });
 
@@ -37,8 +37,8 @@ const Feed = () => {
 
   const letsConnect = async (status, userId) => {
     try {
-      await axios.post(
-        `http://localhost:3000/request/send/${status}/${userId}`,
+      await axios.post(import.meta.env.VITE_BASE_URL+
+        `/request/send/${status}/${userId}`,
         {},
         { withCredentials: true }
       );

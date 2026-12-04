@@ -20,7 +20,7 @@ const Body = () => {
     if(userData) return;
 
     try{
-      const res = await axios.get("http://localhost:3000/profile" , {withCredentials:true})
+      const res = await axios.get(import.meta.env.VITE_BASE_URL +"/profile" , {withCredentials:true})
 
       dispatch(addUser(res.data))
     }

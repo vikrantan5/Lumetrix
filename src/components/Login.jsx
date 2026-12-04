@@ -18,7 +18,7 @@ const Login = () => {
   const sendDetails = async () => {
     try {
       const response = await axios.post(
-        "http://localhost:3000/login",
+        import.meta.env.VITE_BASE_URL+"/login",
         {
           emailId,
           password,

@@ -20,7 +20,7 @@ const Signup = () => {
   const sendDetails = async () => {
     try {
       const response = await axios.post(
-        "http://localhost:3000/register",
+        import.meta.env.VITE_BASE_URL+"/register",
         {
           firstName,
           lastName,

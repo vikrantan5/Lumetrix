@@ -9,7 +9,7 @@ const Requests = () => {
   const reqDet = useSelector((store) => store.request);
 
   const allRequest = async () => {
-    const reqData = await axios.get("http://localhost:3000/request", {
+    const reqData = await axios.get(import.meta.env.VITE_BASE_URL+"/request", {
       withCredentials: true,
     });
 
@@ -18,7 +18,7 @@ const Requests = () => {
 
   const requestJudge = async (statuses, userId, requestId) => {
     await axios.post(
-      "http://localhost:3000/request/review" + "/" + statuses + "/" + userId,
+      import.meta.env.VITE_BASE_URL+"/request/review" + "/" + statuses + "/" + userId,
       {},
       { withCredentials: true },
     );

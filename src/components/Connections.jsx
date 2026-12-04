@@ -15,7 +15,7 @@ const Connections = () => {
 
     const allConnection =async ()=>{
 
-      const res =  await axios.get("http://localhost:3000/connection" , {withCredentials:true})
+      const res =  await axios.get(import.meta.env.VITE_BASE_URL+"/connection" , {withCredentials:true})
 
       console.log(res.data.data)
 

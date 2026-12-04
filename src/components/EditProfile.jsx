@@ -24,7 +24,7 @@ const EditProfile = () => {
   const saveMydata = async () => {
     try {
       const res = await axios.patch(
-        "http://localhost:3000/profile/edit",
+        import.meta.env.VITE_BASE_URL+"/profile/edit",
         {
           firstName: myfirstName,
           lastName: mylastName,

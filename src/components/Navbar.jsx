@@ -12,7 +12,7 @@ const Navbar = () => {
 
   const LoguOut = async () => {
     try {
-      await axios.post("http://localhost:3000/logout", {}, { withCredentials: true });
+      await axios.post(import.meta.env.VITE_BASE_URL+"/logout", {}, { withCredentials: true });
       dispatch(removeUser());
       navigate("/login");
     } catch (err) {
