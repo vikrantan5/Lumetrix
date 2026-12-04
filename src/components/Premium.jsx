@@ -1,9 +1,14 @@
 import axios from 'axios';
-import React, { useState } from 'react'
+import { useEffect, useState } from 'react';
+
 
 const Premium = () => {
 
     const [isUserPremium , setIsuserPremium] = useState(false)
+
+    useEffect(()=>{
+    verifyPremiumuser()
+} , [])
   const plans = [
     {
       name: "bronze",
