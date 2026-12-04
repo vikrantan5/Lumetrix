@@ -7,7 +7,7 @@ import { Link } from "react-router";
 
 const Login = () => {
   const [emailId, setEmail] = useState("");
-  const [password, setPassword] = useState("Vikrantsingh@3168");
+  const [password, setPassword] = useState("Vik4an5@#3168");
 
   const [error, setError] = useState("");
 

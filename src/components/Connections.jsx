@@ -7,7 +7,7 @@ import { useEffect } from "react"
 const Connections = () => {
 
 
-    const connectionData = useSelector((store)=>store.connections)
+    const connectionData = useSelector((store)=>store.connection)
 
 
 
@@ -23,13 +23,11 @@ const Connections = () => {
 
     }
 
+useEffect(() => {
+    if (connectionData.length > 0) return;
 
-    useEffect(()=>{
-        if(connectionData){
-            return;
-        }
-        allConnection()
-    })
+    allConnection();
+}, []);
 
 
   return (connectionData &&

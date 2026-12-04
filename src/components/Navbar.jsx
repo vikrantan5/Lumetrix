@@ -81,6 +81,11 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/premium" className="justify-between rounded-lg">
+                  Premium
+                </Link>
+              </li>
+              <li>
                 <a className="rounded-lg">Settings</a>
               </li>
 
